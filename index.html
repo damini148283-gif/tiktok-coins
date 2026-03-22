@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Get Coins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<!-- HEADER -->
+<div class="header">
+  <div class="hbtn" aria-label="Back" style="font-size:18px;color:#161823">&lt;</div>
+  <div class="htitle">Get Coins</div>
+  <div class="hbtn" aria-label="More">
+    <svg width="18" height="4" viewBox="0 0 18 4" fill="none">
+      <circle cx="2" cy="2" r="2" fill="#161823"/>
+      <circle cx="9" cy="2" r="2" fill="#161823"/>
+      <circle cx="16" cy="2" r="2" fill="#161823"/>
+    </svg>
+  </div>
+</div>
+
+<div class="scroll-body">
+
+  <!-- ACCOUNT ROW -->
+  <div class="acct-row">
+    <div class="tk-logo">
+      <img src="icon.png" alt="TikTok" style="width:100%;height:100%;object-fit:cover">
+    </div>
+    <div style="flex:1">
+      <div class="acc-name">Recharge</div>
+      <div class="acc-bal"><img class="cdot" src="download.png" alt="Coin"><span id="accBalance">1,325,599,999</span></div>
+    </div>
+    <div class="acct-drop" aria-label="Expand">▼</div>
+  </div>
+
+  <!-- USERNAME -->
+  <div class="uname-wrap">
+    <input id="usernameInput" class="uname-field" type="text" placeholder="@username">
+  </div>
+
+  <div class="profile-card" id="profileCard" style="display:none">
+    <div class="pc-avatar-wrap"><img id="pAvatar" class="pc-avatar" alt="Avatar"></div>
+    <div class="pc-info">
+      <div class="pc-name-row">
+        <span id="pName" class="pc-name">—</span>
+        <span id="pVerified" class="pc-verified" style="display:none">✔</span>
+      </div>
+      <div id="pUsername" class="pc-username">@username</div>
+      <div id="pFollowers" class="pc-followers">0 followers</div>
+    </div>
+  </div>
+
+  <!-- RECHARGE -->
+  <div class="rech-sec">
+    <div class="rech-title">Recharge:</div>
+    <div class="rech-sub">Save around 25% with a lower third-party service fee. ⓘ</div>
+
+    <div class="pkg-grid">
+      <div class="pkg" onclick="selPkg(this,30,0.32)">
+        <div class="pkg-top"><img class="coin-icon" src="download.png" alt="Coin"><span>30</span></div>
+        <div class="pkg-price">US$0.32</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,350,3.70)">
+        <div class="pkg-top"><img class="coin-icon" src="download.png" alt="Coin"><span>350</span></div>
+        <div class="pkg-price">US$3.70</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,700,7.40)">
+        <div class="pkg-top"><img class="coin-icon" src="download.png" alt="Coin"><span>700</span></div>
+        <div class="pkg-price">US$7.40</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,1400,14.80)">
+        <div class="pkg-top"><img class="coin-icon" src="download.png" alt="Coin"><span>1,400</span></div>
+        <div class="pkg-price">US$14.80</div>
+      </div>
+      <div class="pkg" onclick="selPkg(this,3500,36.99)">
+        <div class="pkg-top"><img class="coin-icon" src="download.png" alt="Coin"><span>3,500</span></div>
+        <div class="pkg-price">US$36.99</div>
+      </div>
+      <div class="pkg custom-tile" onclick="openCustom()">
+        <div style="font-size:14px;font-weight:600;color:var(--text)">Custom</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVITE BANNER -->
+  <div style="padding:12px 16px 10px;display:grid;gap:10px">
+    <div class="banner">
+      <span style="font-size:26px">🎁</span>
+      <div>
+        <div class="t1">Invite &amp; Get Rewards</div>
+        <div class="t2">Check out this new Fueature!</div>
+      </div>
+    </div>
+
+    <!-- ADD TO HOME -->
+    <div class="banner" style="gap:12px">
+      <div style="width:36px;height:36px;background:#f0f0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <img src="https://cdn-icons-png.flaticon.com/512/10210/10210793.png" alt="Add" style="width:20px;height:20px;object-fit:contain">
+      </div>
+      <div style="flex:1">
+        <div class="t1" style="font-size:13px;color:var(--text)">Add this page to home screen for one-tap access</div>
+      </div>
+      <button class="add-btn">Add</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- STICKY RECHARGE BTN -->
+<div class="sticky-cta">
+  <div class="pm-row">
+    <span>Payment method:</span>
+    <div class="pm-logos">
+      <img src="visa.png" alt="Visa" style="height:12px">
+      <img src="jcb.jpg" alt="JCB" style="height:16px">
+      <img src="paypal.webp" alt="PayPal" style="height:18px">
+    </div>
+  </div>
+  <button class="rech-btn" onclick="openOrder()">
+    <img src="image1.png" alt="Recharge" style="width:18px;height:18px;object-fit:contain">
+    Recharge
+  </button>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+
+<!-- CUSTOM SHEET -->
+<div class="sheet" id="customSheet">
+  <div class="csh-head">
+    <div class="csh-back" onclick="closeCustom()" style="font-size:16px;color:#161823">&lt;</div>
+    <div class="csh-title">Custom</div>
+    <div class="csh-help">?</div>
+  </div>
+  <div class="csh-body">
+    <div class="csh-lbl">Number of coins:</div>
+    <div class="coin-input-box">
+      <img class="coin-icon" src="download.png" alt="Coin">
+      <div class="coin-input-val" id="cVal">0</div>
+    </div>
+    <div class="inline-usd" id="cInlineTotal" style="display:none">US$0.00</div>
+    <div class="recent-row" id="recentRow">
+      <span class="rec-lbl">Recently selected</span>
+      <div class="chip" onclick="setCustom('20000000')"><img class="coin-icon" src="download.png" alt="Coin"><span>20,000,000</span></div>
+      <div class="chip" onclick="setCustom('5000000')"><img class="coin-icon" src="download.png" alt="Coin"><span>5,000,000</span></div>
+      <div class="chip" onclick="setCustom('250000')"><img class="coin-icon" src="download.png" alt="Coin"><span>250,000</span></div>
+      <div class="chip" onclick="setCustom('12000')"><img class="coin-icon" src="download.png" alt="Coin"><span>12,000</span></div>
+    </div>
+  </div>
+  <div class="numpad">
+    <div class="nk" onclick="nk('1')">1</div>
+    <div class="nk" onclick="nk('2')">2</div>
+    <div class="nk" onclick="nk('3')">3</div>
+    <div class="nk" onclick="nk('back')" style="font-size:17px">←</div>
+    <div class="nk" onclick="nk('4')">4</div>
+    <div class="nk" onclick="nk('5')">5</div>
+    <div class="nk" onclick="nk('6')">6</div>
+    <div class="nk" onclick="nk('000')">000</div>
+    <div class="nk" onclick="nk('7')">7</div>
+    <div class="nk" onclick="nk('8')">8</div>
+    <div class="nk" onclick="nk('9')">9</div>
+    <div class="nk" onclick="nk('0')">0</div>
+  </div>
+  <div class="total-bar"><span class="lbl">Total:</span><span class="val" id="cTotal">US$0.00</span></div>
+  <button class="sheet-cta" onclick="confirmCustom()">
+    <img src="image1.png" alt="Recharge" style="width:18px;height:18px;object-fit:contain">
+    Recharge
+  </button>
+</div>
+
+
+<!-- ORDER SHEET -->
+<div class="sheet" id="orderSheet" style="max-height:95vh">
+
+  <!-- PHASE 1 — Payment -->
+  <div id="ph1">
+    <div class="os-head">
+      <div class="os-title">Order summary</div>
+      <div class="os-close" onclick="closeOrder()">✕</div>
+    </div>
+    <div class="os-secure">
+      <img src="green tiktok in shielf.png" alt="Secure" style="height:13px;width:auto">
+      Your info is private and secure
+    </div>
+    <div class="os-row">
+      <div class="os-lbl">Account</div>
+      <div class="os-user">
+        <div class="os-avatar"><img src="default-avatar-profile-icon-social-media-user-photo-symbol-vector.jpg" alt="User" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="os-val" id="p1Name">—</div>
+      </div>
+    </div>
+    <div class="os-row" style="align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div class="os-val">Total</div>
+        <div class="os-sub" id="p1coins">20,000,000 Coins</div>
+      </div>
+      <div class="os-right" style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">
+        <div class="os-val" id="p1price">US$211400.00</div>
+        <div class="os-sub" id="p1usd">US$211400.00</div>
+      </div>
+    </div>
+    <div class="pm-sec" style="border-top:none">
+      <div class="pm-sec-title">Payment method</div>
+      <div class="pm-opt" data-type="card" onclick="selPM(this)">
+        <div class="pm-radio"></div>
+        <div class="pm-label">Add Credit Or Debit Card</div>
+        <div class="pm-icons" style="gap:8px">
+          <img src="order-summary-icons/visa.png" alt="Visa" style="height:14px">
+          <img src="order-summary-icons/mastercard.png" alt="Mastercard" style="height:14px">
+          <img src="order-summary-icons/america.png" alt="AmEx" style="height:14px">
+          <img src="order-summary-icons/jcb.png" alt="JCB" style="height:14px">
+        </div>
+      </div>
+      <div class="saved-card" id="savedCard">
+        <div class="sc-left">
+          <img class="sc-logo" src="order-summary-icons/visa.png" alt="Visa">
+          <span class="sc-num">**********9198</span>
+        </div>
+        <div class="sc-dot"></div>
+      </div>
+      <div class="pm-opt sel" data-type="paypal" onclick="selPM(this)">
+        <div class="pm-radio"></div>
+        <div class="pm-label">PayPal</div>
+        <div class="pm-icons">
+          <img src="order-summary-icons/paypal.webp" alt="PayPal" style="height:24px">
+        </div>
+      </div>
+    </div>
+    <div class="fine">
+      By tapping <strong>Pay</strong> to make a purchase, you acknowledge that you are purchasing a limited license to access this virtual item subject to our <a href="#">Virtual Terms Policy</a>. By using any amount of Coins within 14 days after the purchase, you acknowledge and confirm that you will no longer be eligible for a refund.<br><br>
+      To assess your tax rate in accordance with our <a href="#">Privacy Policy</a>, TikTok has detected that your location is <strong>United States</strong>.
+    </div>
+    <button class="pay-now go" onclick="startProcessing()">Pay now</button>
+  </div>
+
+  <!-- PHASE 2 — Processing -->
+  <div id="ph2" style="display:none">
+    <div class="drag"></div>
+    <div class="os-head">
+      <div class="os-title">Order summary</div>
+      <div class="os-close" onclick="closeOrder()">✕</div>
+    </div>
+    <div class="os-secure">
+      <img src="green tiktok in shielf.png" alt="Secure" style="height:13px;width:auto">
+      Your info is private and secure
+    </div>
+    <div class="os-row">
+      <div class="os-lbl">Account</div>
+      <div class="os-user">
+        <div class="os-avatar"><img src="default-avatar-profile-icon-social-media-user-photo-symbol-vector.jpg" alt="User" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="os-val" id="p2Name">—</div>
+      </div>
+    </div>
+    <div class="os-row" style="align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div class="os-val">Total</div>
+        <div class="os-sub" id="p2coins">20,000,000 Coins</div>
+      </div>
+      <div class="os-right" style="display:flex;flex-direction:column;gap:3px;align-items:flex-end">
+        <div class="os-val" id="p2price">US$211400.00</div>
+        <div class="os-sub" id="p2usd">US$211400.00</div>
+      </div>
+    </div>
+    <div class="proc-box">
+      <div class="proc-dot"></div>
+      <div class="proc-title">Processing your payment</div>
+      <div class="proc-sub">This could take a few seconds</div>
+      <div class="proc-count" id="countdown">05:00</div>
+    </div>
+    <div class="fine">
+      By tapping <strong>Pay</strong> to make a purchase, you acknowledge that you are purchasing a limited license to access this virtual item subject to our <a href="#">Virtual Terms Policy</a>. By using any amount of Coins within 14 days after the purchase, you acknowledge and confirm that you will no longer be eligible for a refund.<br><br>
+      To assess your tax rate in accordance with our <a href="#">Privacy Policy</a>, TikTok has detected that your location is <strong>United States</strong>.
+    </div>
+    <button class="pay-now" style="background:#ffb3bf;pointer-events:none">Pay now</button>
+  </div>
+
+  <!-- PHASE 3 — Success -->
+  <div id="ph3" style="display:none">
+    <div class="drag"></div>
+    <div class="succ-box">
+      <img class="succ-icon" src="tick.webp" alt="Success">
+      <div class="succ-title">Recharge Successful!</div>
+      <div class="succ-sub">Your coins have been added to your account <strong id="sAccName">—</strong></div>
+      <div class="succ-coins">
+        <img class="coin-icon" src="download.png" alt="Coin" style="width:24px;height:24px">
+        <div>
+          <div class="succ-amt" id="sCoins">20,000,000</div>
+          <div class="succ-clbl">Coins added</div>
+        </div>
+      </div>
+      <div class="succ-details">
+        <div class="succ-dr"><span class="k">Amount paid</span><span class="v" id="sPrice">US$211400.00</span></div>
+        <div class="succ-dr"><span class="k">Payment method</span><span class="v">PayPal</span></div>
+        <div class="succ-dr"><span class="k">Account</span><span class="v" id="sAccVal">—</span></div>
+          <div class="succ-sub2" id="spNote">This operation has been completed. It will be<br>processed within 24 hours!</div>
+      </div>
+      <button class="done-btn" onclick="closeOrder()">Done</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROCESS MODAL -->
+<div class="proc-modal" id="procModal">
+  <div class="proc-card">
+    <div class="dot-spinner"></div>
+    <div class="proc-title2">Processing your payment</div>
+    <div class="proc-sub2">This could take a few seconds</div>
+    <div class="proc-count2" id="procCountdown">05:00</div>
+  </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="success-page" id="successPage">
+  <div class="header">
+    <div class="hbtn" aria-label="Back" style="font-size:18px;color:#161823" onclick="closeSuccess()">&lt;</div>
+    <div class="htitle">Get Coins</div>
+    <div class="hbtn" aria-label="More">
+      <svg width="18" height="4" viewBox="0 0 18 4" fill="none">
+        <circle cx="2" cy="2" r="2" fill="#161823"/>
+        <circle cx="9" cy="2" r="2" fill="#161823"/>
+        <circle cx="16" cy="2" r="2" fill="#161823"/>
+      </svg>
+    </div>
+  </div>
+  <div class="success-body">
+    <img class="succ-icon" src="tick.webp" alt="Success">
+    <div class="succ-title">Successful Recharged</div>
+    <div class="succ-sub" id="spMsg">20,000,000 Coins were sent</div>
+    <div class="succ-sub2" id="spNote">This operation has been completed. It will be<br>processed within 24 hours!</div>
+    <button class="go-back" onclick="closeSuccess()">Go Back</button>
+  </div>
+</div>
+
+<script src="tiktok_search_logic.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

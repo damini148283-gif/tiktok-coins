@@ -1,0 +1,62 @@
+<html>
+
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin {
+            0% {
+                left: 0;
+            }
+
+            25% {
+                transform: scale(1.2);
+            }
+
+            50% {
+                left: 8px;
+            }
+
+            75% {
+                transform: scale(0.8);
+            }
+
+            100% {
+                left: 0;
+            }
+        }
+
+        .animate-spin-tiktok::before,
+        .animate-spin-tiktok::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: spin 0.8s infinite ease-in-out;
+        }
+
+        .animate-spin-tiktok::before {
+            background-color: #4de8f4;
+            left: 0;
+        }
+
+        .animate-spin-tiktok::after {
+            background-color: #fd3e3e;
+            left: 0;
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gray-100 flex items-center justify-center min-h-screen">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center">
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-sm w-full h-48 flex items-center justify-center">
+                <div class="relative w-8 h-4 animate-spin-tiktok"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
