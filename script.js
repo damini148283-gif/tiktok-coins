@@ -113,7 +113,7 @@ function initProfileSearch(){
   const input=document.getElementById('usernameInput');
   search.createSearchController({
     input,
-    debounceMs:400,
+    debounceMs:0,
     onReset:()=>hideProfileCard(),
     onEmpty:()=>hideProfileCard(),
     onResults:(users)=>{if(users&&users.length)showProfileCard(users[0]);}

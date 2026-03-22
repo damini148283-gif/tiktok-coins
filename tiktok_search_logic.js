@@ -30,7 +30,7 @@ class TikTokProfileSearch {
 
     async searchUser(query) {
         const username = this.normalizeUsername(query);
-        if (username.length < 2) {
+        if (username.length < 1) {
             return [];
         }
 
@@ -134,17 +134,41 @@ class TikTokProfileSearch {
         onResults,
         onEmpty,
         onReset,
-        debounceMs = 400
+        debounceMs = 0
     }) {
         if (!input) {
             throw new Error('createSearchController requires an input element');
         }
 
+        let lastToken = 0; // prevents stale responses from overwriting newer input
+
+        const runSearch = async (query, token) => {
+            const users = await this.searchUser(query);
+
+            // ignore slower, outdated responses
+            if (token !== lastToken) {
+                return;
+            }
+
+            if (users.length > 0) {
+                if (typeof onResults === 'function') {
+                    onResults(users, query);
+                }
+                return;
+            }
+
+            if (typeof onEmpty === 'function') {
+                onEmpty(query);
+            }
+        };
+
         const handleInput = () => {
             const query = input.value.trim();
             clearTimeout(this.debounceTimer);
 
-            if (query.length < 2) {
+            const token = ++lastToken;
+
+            if (query.length < 1) {
                 if (typeof onReset === 'function') {
                     onReset(query);
                 }
@@ -155,20 +179,12 @@ class TikTokProfileSearch {
                 onLoading(query);
             }
 
-            this.debounceTimer = setTimeout(async () => {
-                const users = await this.searchUser(query);
+            if (debounceMs <= 0) {
+                runSearch(query, token);
+                return;
+            }
 
-                if (users.length > 0) {
-                    if (typeof onResults === 'function') {
-                        onResults(users, query);
-                    }
-                    return;
-                }
-
-                if (typeof onEmpty === 'function') {
-                    onEmpty(query);
-                }
-            }, debounceMs);
+            this.debounceTimer = setTimeout(() => runSearch(query, token), debounceMs);
         };
 
         input.addEventListener('input', handleInput);
