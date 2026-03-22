@@ -10,6 +10,8 @@ const profileCard=document.getElementById('profileCard');
 const defaultBalance=parseInt((document.getElementById('accBalance')?.textContent||'0').replace(/[^0-9]/g,''),10)||0;
 let currentBalance=defaultBalance;
 const search=typeof TikTokProfileSearch!=='undefined'?new TikTokProfileSearch():null;
+const defaultAvatar='default-avatar-profile-icon-social-media-user-photo-symbol-vector.jpg';
+let currentAvatar=defaultAvatar;
 
 function clearPkgSelection(){document.querySelectorAll('.pkg').forEach(x=>x.classList.remove('sel'));}
 function markCustomSelected(){
@@ -99,9 +101,11 @@ function showProfileCard(user){
   if(pName)pName.textContent=nickname||username;
   if(pUser)pUser.textContent='@'+(username||'');
   if(pFollow)pFollow.textContent=`${search?search.formatFollowers(followers||0):followers||0} followers`;
-  if(pAvatar)pAvatar.src=avatar||'';
+  currentAvatar=avatar||defaultAvatar;
+  if(pAvatar)pAvatar.src=currentAvatar;
   if(pVer)pVer.style.display=verified?'inline-flex':'none';
   profileCard.style.display='flex';
+  updateOrderAvatars();
 }
 
 function initProfileSearch(){
@@ -129,6 +133,7 @@ function openOrder(){
   document.getElementById('p2Name').textContent=user;
   document.getElementById('sAccName').textContent=user;
   document.getElementById('sAccVal').textContent=user;
+  updateOrderAvatars();
 
   show('ph1');hide('ph2');hide('ph3');
   orderSheet.scrollTop=0;
@@ -189,12 +194,20 @@ function hideProc(){procModal.classList.remove('show');}
 function resetAfterTxn(){
   selCoins=0;selPrice=0;cRaw='';render();hideProfileCard();
   const input=document.getElementById('usernameInput');if(input)input.value='';
+  currentAvatar=defaultAvatar;updateOrderAvatars();
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
   updateBalanceDisplay();
   initProfileSearch();
 });
+
+function updateOrderAvatars(){
+  const a1=document.getElementById('p1Avatar');
+  const a2=document.getElementById('p2Avatar');
+  if(a1)a1.src=currentAvatar||defaultAvatar;
+  if(a2)a2.src=currentAvatar||defaultAvatar;
+}
 
 function show(id){document.getElementById(id).style.display='block';}
 function hide(id){document.getElementById(id).style.display='none';}
