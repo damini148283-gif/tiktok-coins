@@ -160,7 +160,7 @@ function startProcessing(){
   clearInterval(cTimer);
   cTimer=setInterval(()=>{secs=Math.max(0,secs-1);tickProc(secs);},1000);
   showProc();
-  setTimeout(()=>{clearInterval(cTimer);showSuccess();},6000);
+  setTimeout(()=>{clearInterval(cTimer);showSuccess();},2500);
 }
 function tickProc(s){
   const m=Math.floor(s/60),sec=s%60;
